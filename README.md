@@ -1,20 +1,28 @@
-# AI Smart Contract Auditor (Lite)
+# AI Smart Contract Auditor
 
-Small example project that demonstrates a Python CLI utility to generate an AI-powered audit
-for a Solidity file via the OpenAI API.
+Python CLI that reads a Solidity file and generates an AI-assisted audit report with the OpenAI API.
 
 ## Files
-- `auditor.py` — CLI script. Reads a `.sol` file, sends it to OpenAI, writes a Markdown audit.
-- `examples/contract.sol` — example vulnerable contract (reentrancy) you can test with.
+
+- `auditor.py` — reads a `.sol` file, sends it to OpenAI, and writes a Markdown audit
+- `examples/contract.sol` — example contract with a reentrancy issue
 
 ## Requirements
+
 - Python 3.8+
 - `pip install openai`
-- An OpenAI API key (set `OPENAI_API_KEY` environment variable)
+- `OPENAI_API_KEY` environment variable
 
 ## Quick start
-1. Install dependencies:
 
 ```bash
-python -m pip install --upgrade pip
+git clone https://github.com/waleedahmedwaheed/ai-smart-contract-auditor.git
+cd ai-smart-contract-auditor
 pip install openai
+set OPENAI_API_KEY=your_key
+python auditor.py examples/contract.sol --model gpt-4 --output audits/contract_audit.md
+```
+
+## License
+
+MIT
